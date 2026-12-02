@@ -1,0 +1,238 @@
+/* WordWeld — a warm welding workshop: dark steel, hot amber, big readable type. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #171310;
+  color: #f5ead9;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+#app {
+  max-width: 980px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px 28px 28px;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, #2e2113 0%, #171310 62%);
+}
+
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 8px 4px 14px;
+  border-bottom: 3px solid #3a2c1c;
+}
+#hud-score { color: #ffb347; }
+#hud-streak { color: #ff8a3d; }
+#hud-lives { color: #ff5d5d; letter-spacing: 4px; }
+
+/* ---- Shared screen bits ---- */
+.screen { text-align: center; padding-top: 10px; }
+.eyebrow {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: #c9a06a;
+}
+h1 {
+  margin: 4px 0 6px;
+  font-size: 84px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #ffb347;
+  text-shadow: 0 0 26px rgba(255, 140, 40, 0.45);
+}
+.weld-mark { color: #ffe08a; }
+.tagline { margin: 4px 0 18px; font-size: 24px; color: #e8d9bd; }
+.best-line { font-size: 19px; color: #c9a06a; }
+.rules-line { font-size: 21px; font-weight: bold; color: #ffd9a0; margin: 18px 0 6px; }
+.controls-line { font-size: 18px; color: #b8a88f; margin: 14px 0 6px; }
+.controls-line b { color: #ffd9a0; }
+
+.big-btn {
+  margin-top: 16px;
+  padding: 16px 42px;
+  font-size: 28px;
+  font-weight: bold;
+  font-family: inherit;
+  letter-spacing: 1px;
+  color: #241505;
+  background: linear-gradient(#ffc95e, #ff8a1e);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #a34d00, 0 8px 22px rgba(255, 140, 30, 0.35);
+}
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a34d00; }
+
+/* ---- How-to-play cards ---- */
+.howto {
+  display: flex;
+  gap: 16px;
+  margin: 10px 0 4px;
+}
+.howto-card {
+  flex: 1;
+  padding: 14px 14px 12px;
+  background: #241c14;
+  border: 2px solid #4a3823;
+  border-radius: 14px;
+  text-align: left;
+}
+.howto-card h2 { margin: 2px 0 6px; font-size: 24px; color: #ffb347; }
+.howto-card p { margin: 0; font-size: 18px; line-height: 1.45; color: #e8d9bd; }
+.howto-card p b { color: #ffe08a; }
+.howto-emoji { font-size: 34px; margin: 0; }
+
+/* ---- Play screen ---- */
+.kind-badge {
+  display: inline-block;
+  margin: 8px 0 4px;
+  padding: 8px 26px;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 999px;
+  color: #241505;
+}
+.kind-fuse { background: linear-gradient(#ffc95e, #ff8a1e); }
+.kind-split { background: linear-gradient(#9be15d, #4caf50); }
+.kind-decoy { background: linear-gradient(#ff9d9d, #e53935); color: #fff; }
+
+#chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 22px 0 6px;
+}
+.chip {
+  min-width: 190px;
+  padding: 18px 26px;
+  font-size: 46px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffe9c4;
+  background: linear-gradient(#3a3f4a, #23262e);
+  border: 3px solid #6b7280;
+  border-radius: 14px;
+  box-shadow: 0 6px 0 #14161a;
+}
+#weld-sign {
+  font-size: 64px;
+  font-weight: bold;
+  color: #ffb347;
+  text-shadow: 0 0 18px rgba(255, 140, 40, 0.8);
+}
+#chips.welded .chip, #whole-word.welded {
+  border-color: #ffb347;
+  color: #ffe08a;
+  box-shadow: 0 0 26px rgba(255, 150, 40, 0.65);
+}
+.whole {
+  display: inline-block;
+  margin: 22px 0 6px;
+  padding: 18px 34px;
+  font-size: 58px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #ffe9c4;
+  background: linear-gradient(#3a3f4a, #23262e);
+  border: 3px solid #6b7280;
+  border-radius: 14px;
+  box-shadow: 0 6px 0 #14161a;
+}
+.clue { margin: 14px 0 4px; font-size: 24px; font-style: italic; color: #d8c9a8; }
+.pattern {
+  min-height: 34px;
+  margin: 6px 0 2px;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: #9be15d;
+}
+
+#answer-input {
+  display: block;
+  width: 620px;
+  max-width: 92%;
+  margin: 12px auto 0;
+  padding: 14px 20px;
+  font-size: 34px;
+  font-weight: bold;
+  font-family: inherit;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff3d6;
+  background: #100c09;
+  border: 3px solid #ffb347;
+  border-radius: 12px;
+  outline: none;
+}
+#answer-input:focus { box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.35); }
+#answer-input:disabled { opacity: 0.55; }
+
+.buttons { display: flex; justify-content: center; gap: 14px; margin-top: 16px; }
+.btn {
+  padding: 13px 26px;
+  font-size: 22px;
+  font-weight: bold;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.weld-btn { background: #e67e00; box-shadow: 0 4px 0 #8a4d00; }
+.noweld-btn { background: #c62828; box-shadow: 0 4px 0 #6d1616; }
+.hint-btn { background: #455a64; box-shadow: 0 4px 0 #263238; }
+.restart-btn { background: #6d4c41; box-shadow: 0 4px 0 #3e2723; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+
+/* ---- Feedback + sparks ---- */
+.feedback {
+  margin: 18px auto 0;
+  max-width: 760px;
+  padding: 12px 20px 14px;
+  border-radius: 12px;
+}
+.feedback.ok { background: #1e3a1a; border: 2px solid #7bc96f; }
+.feedback.miss { background: #3a1a1a; border: 2px solid #e57373; }
+.feedback-word { margin: 0; font-size: 40px; font-weight: bold; letter-spacing: 3px; color: #ffe08a; }
+.feedback-message { margin: 4px 0 0; font-size: 22px; color: #f5ead9; }
+.feedback-points { margin: 4px 0 0; font-size: 26px; font-weight: bold; color: #ffb347; }
+
+#sparks { position: relative; height: 0; }
+.spark {
+  position: absolute;
+  font-size: 30px;
+  color: #ffd94d;
+  text-shadow: 0 0 12px #ff9d00;
+  animation: flicker 0.5s infinite alternate;
+}
+.spark.s1 { left: 18%; top: -150px; }
+.spark.s2 { left: 30%; top: -190px; font-size: 22px; }
+.spark.s3 { left: 68%; top: -160px; }
+.spark.s4 { left: 78%; top: -200px; font-size: 24px; }
+.spark.s5 { left: 45%; top: -210px; font-size: 20px; }
+.spark.s6 { left: 55%; top: -140px; font-size: 26px; }
+@keyframes flicker { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* ---- End screen ---- */
+.rank-title {
+  font-size: 64px;
+  color: #ffe08a;
+}
+.final-score { margin: 8px 0 4px; font-size: 72px; font-weight: bold; color: #ffb347; }
+.final-stats { font-size: 22px; color: #e8d9bd; }

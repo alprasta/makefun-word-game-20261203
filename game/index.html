@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordWeld — fuse two words into one</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="hud" class="hidden">
+    <span id="hud-round">Round 1 / 10</span>
+    <span id="hud-score">Score 0</span>
+    <span id="hud-streak">Streak —</span>
+    <span id="hud-lives">♥♥♥</span>
+  </header>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <p class="eyebrow">A WORD-WELDING WORKSHOP</p>
+    <h1>WORD<span class="weld-mark">⚡</span>WELD</h1>
+    <p class="tagline">Two words go in. One word comes out. Weld them right — or spot the fake.</p>
+
+    <div class="howto">
+      <div class="howto-card">
+        <p class="howto-emoji">🔨</p>
+        <h2>FUSE IT!</h2>
+        <p>SUN + FLOWER — type the welded word: <b>SUNFLOWER</b>. Fast welds earn a speed bonus.</p>
+      </div>
+      <div class="howto-card">
+        <p class="howto-emoji">✂️</p>
+        <h2>SPLIT IT!</h2>
+        <p>BUTTERFLY — cut it back into its two parts: <b>BUTTER FLY</b>. Same points, other direction.</p>
+      </div>
+      <div class="howto-card">
+        <p class="howto-emoji">🕵️</p>
+        <h2>SPOT THE FAKE</h2>
+        <p>MOON + FISH looks weldable — it isn’t. Call <b>NO WELD</b> or lose a life to the trap.</p>
+      </div>
+    </div>
+
+    <p class="rules-line">10 rounds · 3 lives · streaks multiply your points · a hint costs 25 pts</p>
+    <p class="controls-line">Type + <b>Enter</b> to weld &nbsp;·&nbsp; <b>H</b> hint &nbsp;·&nbsp; <b>N</b> no weld &nbsp;·&nbsp; <b>R</b> restart</p>
+    <button id="btn-start" class="big-btn">START WELDING</button>
+    <p id="title-best" class="best-line"></p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <p id="round-kind" class="kind-badge kind-fuse">FUSE IT!</p>
+
+    <div id="chips">
+      <span id="chip-a" class="chip">SUN</span>
+      <span id="weld-sign">+</span>
+      <span id="chip-b" class="chip">FLOWER</span>
+    </div>
+    <div id="whole-word" class="whole hidden">BUTTERFLY</div>
+    <p id="clue" class="clue"></p>
+    <p id="hint-pattern" class="pattern"></p>
+
+    <div id="sparks" class="hidden" aria-hidden="true">
+      <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+      <span class="spark s4">✦</span><span class="spark s5">✦</span><span class="spark s6">✦</span>
+    </div>
+
+    <input id="answer-input" type="text" autocomplete="off" autocapitalize="characters"
+      spellcheck="false" placeholder="type the welded word…" aria-label="Your answer">
+
+    <div class="buttons">
+      <button id="btn-weld" class="btn weld-btn">WELD IT! ⏎</button>
+      <button id="btn-noweld" class="btn noweld-btn">NO WELD (N)</button>
+      <button id="btn-hint" class="btn hint-btn">HINT (−25 pts)</button>
+      <button id="btn-restart" class="btn restart-btn">↻ RESTART</button>
+    </div>
+
+    <div id="feedback" class="feedback hidden">
+      <p id="feedback-word" class="feedback-word"></p>
+      <p id="feedback-message" class="feedback-message"></p>
+      <p id="feedback-points" class="feedback-points"></p>
+    </div>
+
+    <p class="controls-line">Enter weld &nbsp;·&nbsp; H hint (−25) &nbsp;·&nbsp; N no weld &nbsp;·&nbsp; R restart</p>
+  </section>
+
+  <!-- END OF GAME -->
+  <section id="screen-over" class="screen hidden">
+    <p class="eyebrow">SHIFT OVER — THE WORKSHOP CLOSES</p>
+    <h1 id="final-rank" class="rank-title">APPRENTICE WELDER</h1>
+    <p id="final-rank-line" class="tagline"></p>
+    <p id="final-score" class="final-score">0 pts</p>
+    <p id="final-stats" class="final-stats"></p>
+    <p id="final-best" class="best-line"></p>
+    <button id="btn-again" class="big-btn">WELD AGAIN</button>
+    <p class="controls-line">Press Enter to play again</p>
+  </section>
+
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
